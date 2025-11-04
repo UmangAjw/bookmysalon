@@ -1,0 +1,100 @@
+# Node.js Dependencies
+node_modules/
+
+# Environment/Temporary Files
+# Ignore environment variables/secrets
+.env
+.env.*
+.aws
+.venv
+config.py
+*.json
+.DS_Store
+
+# Unecessary folders
+archive/
+python/
+paperwork/
+__pycache__/
+infra/modules/lambda_function/
+
+# Only Lambda TS Appointment
+backend/src/appointment/delete/*
+!backend/src/appointment/delete/delete.ts
+
+backend/src/appointment/get/*
+!backend/src/appointment/get/get.ts
+
+backend/src/appointment/put/*
+!backend/src/appointment/put/put.ts
+
+backend/src/appointment/post/*
+!backend/src/appointment/post/post.ts
+
+# Only Lambda TS Report
+
+backend/src/report/get/*
+!backend/src/report/get/get.ts
+
+backend/src/report/post/*
+!backend/src/report/post/post.ts
+
+# Only Lambda TS Salon
+backend/src/salon/delete/*
+!backend/src/salon/delete/delete.ts
+
+backend/src/salon/get/*
+!backend/src/salon/get/get.ts
+
+backend/src/salon/put/*
+!backend/src/salon/put/put.ts
+
+backend/src/salon/post/*
+!backend/src/salon/post/post.ts
+
+# Only Lambda TS Service
+backend/src/service/delete/*
+!backend/src/service/delete/delete.ts
+
+backend/src/service/get/*
+!backend/src/service/get/get.ts
+
+backend/src/service/put/*
+!backend/src/service/put/put.ts
+
+backend/src/service/post/*
+!backend/src/service/post/post.ts
+
+# Only Lambda TS Staffmember
+backend/src/staffmember/delete/*
+!backend/src/staffmember/delete/delete.ts
+
+backend/src/staffmember/get/*
+!backend/src/staffmember/get/get.ts
+
+backend/src/staffmember/put/*
+!backend/src/staffmember/put/put.ts
+
+backend/src/staffmember/post/*
+!backend/src/staffmember/post/post.ts
+
+# Only Lambda TS staffschedule
+backend/src/staffschedule/delete/*
+!backend/src/staffschedule/delete/delete.ts
+
+backend/src/staffschedule/get/*
+!backend/src/staffschedule/get/get.ts
+
+backend/src/staffschedule/put/*
+!backend/src/staffschedule/put/put.ts
+
+backend/src/staffschedule/post/*
+!backend/src/staffschedule/post/post.ts
+
+# Project-Specific Security/State (CRITICAL for Terraform)
+# Terraform state files MUST be ignored
+.terraform/
+.terraform.*
+*.tfstate
+*.tfstate.*
+*.tfvars
