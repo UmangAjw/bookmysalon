@@ -1,0 +1,91 @@
+@startuml
+
+title BookMySalon
+
+entity Salon {
+  * salonId <<PK>>
+  name
+  -- Address Fields --
+  streetNumber
+  unit
+  streetName
+  city
+  province
+  postalCode
+  country
+  -- Business Hours --
+  businessHours (Mon–Sun)
+}
+
+entity Service {
+  * salonId <<PK>>
+  * serviceId <<SK>>
+  name
+  duration
+  price
+}
+
+entity StaffMember {
+  * salonId <<PK>>
+  * staffMemberId <<SK>>
+  name
+  email
+  cell
+  role ' enum: "admin" | "manager" | "staff"
+}
+
+entity StaffSchedule {
+  * salonId <<PK>>
+  * date#staffMemberId <<SK>>
+  date
+  staffMemberId
+  startTime
+  endTime
+  status ' enum: "available" | "booked" | "off"
+}
+
+entity StaffSchedule_StaffMemberIdIndex {
+  * staffMemberId <<PK>>
+  * date <<SK>>
+}
+
+entity Appointment {
+  * salonId <<PK>>
+  * appointmentId <<SK>>
+  staffMemberId
+  services ' string[]
+  date
+  startTime
+  endTime
+  totalPrice
+  clientName
+  clientPhone
+  createdAt
+  updatedAt
+}
+
+entity Appointment_StaffMemberIdIndex {
+  * staffMemberId <<PK>>
+  * date <<SK>>
+}
+
+
+
+
+
+
+' Relationships
+Appointment }o--|| Salon : "belongs to"
+Appointment }o--|| StaffMember : "assigned to"
+Appointment }o--o{ Service : "includes services"
+
+StaffSchedule }o--|| Salon : "belongs to"
+StaffSchedule }o--|| StaffMember : "scheduled for"
+StaffMember }o--|| Salon : "works at"
+Service }o--|| Salon : "offered by"
+
+StaffSchedule ||--o{ StaffSchedule_StaffMemberIdIndex : "GSI on staffMemberId, date"
+Appointment ||--o{ Appointment_StaffMemberIdIndex : "GSI on staffMemberId, date"
+
+
+@enduml

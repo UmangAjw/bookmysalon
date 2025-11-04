@@ -1,0 +1,36 @@
+---
+config:
+  theme: mc
+  look: neo
+  layout: dagre
+---
+flowchart TD
+ subgraph Users["Users"]
+        Customer["🧑‍💻 Customer"]
+        Staff["👩‍💼 Salon Admin"]
+  end
+ subgraph Frontend["Frontend"]
+        FE["💻 React + Material UI Frontend"]
+        S3["🗄️ S3 Hosting"]
+        CF["🌐 CloudFront CDN"]
+  end
+ subgraph Backend["Backend"]
+        APIGW["🌐 API Gateway"]
+        Lambda["⚡ AWS Lambda (Node.js + TypeScript)"]
+        Auth["🔒 AWS Cognito"]
+        DB["🗃️ DynamoDB"]
+        Reports["🐍 Python Service (ECS Fargate) 🐳 Dockerized"]
+        ReportsS3["🗄️ S3 Reports Storage"]
+  end
+    Customer -- Uses App --> FE
+    Staff -- Uses App --> FE
+    FE --> S3
+    S3 --> CF
+    CF --> FE
+    FE -- API Requests --> APIGW
+    APIGW --> Lambda & IAM["🔑 AWS IAM Policies & Roles"] & CloudWatch["📊 CloudWatch"]
+    Lambda --> Auth & DB & Reports & IAM & CloudWatch
+    Reports --> ReportsS3 & IAM & CloudWatch
+    DB --> IAM
+    Terraform["📦 Terraform (IaC)"] --> Lambda & APIGW & DB & Reports & S3 & Auth
+    GitHubActions["🚀 GitHub Actions CI/CD"] --> Lambda & Reports & FE & Terraform & n1["Untitled Node"]
