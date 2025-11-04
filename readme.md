@@ -53,7 +53,7 @@
 
 ## Architecture
 
-![Architecture](docs/assets/architecture-color.jpg)
+![Architecture](docs/assets/architecture-color.png)
 
 ---
 
