@@ -16,7 +16,7 @@ archive/
 python/
 paperwork/
 __pycache__/
-infra/modules/lambda_function/
+*.zip
 
 # Only Lambda TS Appointment
 backend/src/appointment/delete/*
