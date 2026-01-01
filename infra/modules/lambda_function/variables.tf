@@ -24,3 +24,9 @@ variable "environment" {
     variables = {}
   }
 }
+
+variable "environment_variables" {
+  description = "Environment variables for the lambda"
+  type        = map(string)
+  default     = {}
+}

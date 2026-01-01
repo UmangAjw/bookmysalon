@@ -45,3 +45,9 @@ variable "output_s3_bucket" {
   type        = string
   description = "S3 bucket name for output"
 }
+
+variable "environment_variables" {
+  description = "Environment variables for the lambda"
+  type        = map(string)
+  default     = {}
+}

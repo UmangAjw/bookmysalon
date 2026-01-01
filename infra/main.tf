@@ -232,7 +232,7 @@ resource "aws_apigatewayv2_api" "http_api" {
   protocol_type = "HTTP"
 
   cors_configuration {
-    allow_origins = jsonencode(var.allow_origins) # your frontend
+    allow_origins = var.allow_origins # your frontend
     allow_methods = ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
     allow_headers = ["Content-Type", "Authorization"]
     max_age       = 3600
@@ -478,7 +478,7 @@ module "create_report" {
   handler_file_name  = "post"
   lambda_function_name = "createReport"
 
-  resource "aws_lambda_function" "api" {
+  /* resource "aws_lambda_function" "api" {
   environment {
     variables = {
       ECS_CLUSTER_ARN         = var.ecs_cluster_arn
@@ -488,7 +488,15 @@ module "create_report" {
       OUTPUT_S3_BUCKET        = var.output_s3_bucket
     }
   }
-}
+  }*/
+
+  environment_variables = {
+    ECS_CLUSTER_ARN         = var.ecs_cluster_arn
+    ECS_TASK_DEFINITION_ARN = var.ecs_task_definition_arn
+    ECS_SUBNET_ID           = var.ecs_subnet_id
+    ECS_SECURITY_GROUP_ID   = var.ecs_security_group_id
+    OUTPUT_S3_BUCKET        = var.output_s3_bucket
+  }
 }
 
 module "get_report" {

@@ -10,7 +10,7 @@ resource "aws_lambda_function" "this" {
   handler          = "${var.handler_file_name}.handler"
   runtime          = "nodejs18.x"
   environment {
-    variables = var.environment.variables
+    variables = var.environment_variables
   }
   architectures    = ["arm64"]
   filename         = data.archive_file.lambda_zip.output_path
